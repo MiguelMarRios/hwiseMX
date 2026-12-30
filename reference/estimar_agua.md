@@ -62,8 +62,9 @@ Un data frame con `n`, `upms`, `inseguridad`, `ee` (error estándar),
 
 La precisión sigue el coeficiente de variación: `"alta"` debajo de 15%,
 `"moderada"` de 15 a 30%, y `"baja"` de 30% en adelante o cuando el área
-tiene menos de dos UPM. La ENSANUT no se diseñó para representar
-municipios: usa estados o áreas más grandes en `por`.
+tiene menos de dos UPM o todos sus hogares contestaron igual: ahí el
+error queda vacío, porque no se puede medir. La ENSANUT no se diseñó
+para representar municipios: usa estados o áreas más grandes en `por`.
 
 ## Examples
 
@@ -77,7 +78,7 @@ estimar_agua(hogares, "inseguro", por = "cve_ent", upm = "upm", tuberia = "entub
 #>   cve_ent   n upms inseguridad         ee        li        ls         cv
 #> 1      09 200   20       0.255 0.03318557 0.1955251 0.3252517 0.13013949
 #> 2      15 200   20       0.260 0.02521701 0.2136846 0.3123662 0.09698849
-#>   precision    oculta  oculta_ee
-#> 1      alta 0.9019608 0.03623400
-#> 2      alta 0.8461538 0.05645406
+#>   precision  oculta_ee    oculta
+#> 1      alta 0.03623400 0.9019608
+#> 2      alta 0.05645406 0.8461538
 ```

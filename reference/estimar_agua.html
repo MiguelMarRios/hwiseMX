@@ -11,7 +11,7 @@ precisa es cada estimación."><meta property="og:image" content="https://miguelm
 
     <a class="navbar-brand me-2" href="../index.html">hwiseMX</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -101,7 +101,8 @@ tubería.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>La precisión sigue el coeficiente de variación: <code>"alta"</code> debajo de 15%,
 <code>"moderada"</code> de 15 a 30%, y <code>"baja"</code> de 30% en adelante o cuando el área
-tiene menos de dos UPM. La ENSANUT no se diseñó para representar
+tiene menos de dos UPM o todos sus hogares contestaron igual: ahí el error
+queda vacío, porque no se puede medir. La ENSANUT no se diseñó para representar
 municipios: usa estados o áreas más grandes en <code>por</code>.</p>
     </div>
 
@@ -116,9 +117,9 @@ municipios: usa estados o áreas más grandes en <code>por</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   cve_ent   n upms inseguridad         ee        li        ls         cv</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1      09 200   20       0.255 0.03318557 0.1955251 0.3252517 0.13013949</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2      15 200   20       0.260 0.02521701 0.2136846 0.3123662 0.09698849</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   precision    oculta  oculta_ee</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      alta 0.9019608 0.03623400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      alta 0.8461538 0.05645406</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   precision  oculta_ee    oculta</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      alta 0.03623400 0.9019608</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      alta 0.05645406 0.8461538</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
