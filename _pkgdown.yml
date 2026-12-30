@@ -1,0 +1,20 @@
+url: https://miguelmarrios.github.io/hwiseMX/
+lang: es
+template:
+  bootstrap: 5
+  bslib:
+    bg: "#FFFFFF"
+    fg: "#2F3A33"
+    primary: "#2E6F8E"
+    navbar-bg: "#2E6F8E"
+    base_font: {google: "Source Sans 3"}
+    heading_font: {google: "Source Serif 4"}
+reference:
+- title: Calcular las escalas
+  contents: [items_hwise, calcular_hwise, comparar_hwise]
+- title: Leer la ENSANUT
+  contents: [leer_ensanut_agua, consultar_claves_ensanut, guia_descarga_ensanut, revisar_ponderador, territorio_desde_upm]
+- title: Estimar y mapear
+  contents: [estimar_agua, brecha_agua, mapa_agua]
+- title: Datos
+  contents: [hogares_ejemplo, geografia]

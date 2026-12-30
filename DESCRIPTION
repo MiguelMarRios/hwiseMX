@@ -1,0 +1,32 @@
+Package: hwiseMX
+Title: Medir la Inseguridad Hídrica de los Hogares con Encuestas
+Version: 0.4.0
+Authors@R:
+    person("Miguel Ángel", "Martínez Ríos", , "p42538@correo.uia.mx", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0002-6101-4663"))
+Description: Calcula las escalas de experiencias de inseguridad hídrica en el
+    hogar de 12 y 4 preguntas (Young et al. (2019)
+    <doi:10.1136/bmjgh-2019-001750>; Young et al. (2021)
+    <doi:10.4269/ajtmh.20-0417>) y la versión de cinco preguntas propuesta
+    para México por Huffman y Nájera (2024) <doi:10.21149/14735>, compara
+    versiones en los mismos hogares y revisa factores de expansión que se
+    dañan al importar archivos. Lee la base de Hogar de la Encuesta Nacional de
+    Salud y Nutrición (ENSANUT), estima la inseguridad hídrica por estado con
+    el diseño de la encuesta, la mapea y encuentra los hogares con inseguridad
+    hídrica que la cobertura de agua entubada no ve. Es un paquete independiente: no es una
+    herramienta oficial de la red HWISE.
+License: MIT + file LICENSE
+Language: es
+URL: https://github.com/MiguelMarRios/hwiseMX
+BugReports: https://github.com/MiguelMarRios/hwiseMX/issues
+Depends: R (>= 4.1.0)
+Imports: cli (>= 3.4.0), grDevices, rlang, stats, territorioMX, tools, utils
+Suggests: ggplot2 (>= 3.5.0), haven, knitr, leaflet, rmarkdown, sf, survey, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Remotes: MiguelMarRios/territorioMX
+Encoding: UTF-8
+LazyData: true
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0
+RoxygenNote: 7.3.1

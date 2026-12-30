@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+# microdatos: nunca se suben
+*.csv
+*.dta
+*.sav
+*.rds
+!data/*.rda
+Rplots.pdf
+tests/testthat/_problems/
+testthat-problems.rds
+inst/doc

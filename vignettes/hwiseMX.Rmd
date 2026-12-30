@@ -1,0 +1,74 @@
+---
+title: "De la ENSANUT a un mapa de inseguridad hídrica"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{De la ENSANUT a un mapa de inseguridad hídrica}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5, fig.height = 5.4, dpi = 96)
+options(cli.unicode = TRUE)
+grafica <- requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("sf", quietly = TRUE)
+```
+
+Esta guía va de las respuestas de una encuesta a la inseguridad hídrica por estado. Usa `hogares_ejemplo`, datos **inventados** con la forma de la ENSANUT 2021: sirven para practicar, no para concluir nada.
+
+```{r}
+library(hwiseMX)
+head(hogares_ejemplo[, 1:6], 3)
+```
+
+## 1. Revisar el factor de expansión
+
+Al pasar por Excel, algunos factores pierden el punto decimal y un hogar termina representando a millones. Se revisa antes de calcular nada.
+
+```{r}
+revisar_ponderador(hogares_ejemplo$ponde_f)
+```
+
+## 2. Calcular la escala
+
+La HWISE va de "nunca" (0) a "siempre" (3), y cada encuesta usa sus propios códigos. Hay que decir cuáles:
+
+```{r}
+codigos <- c("1" = 0, "2" = 1, "3" = 2, "4" = 3, "5" = 3)
+preguntas <- setNames(consultar_claves_ensanut(2021)$clave, items_hwise()$item)
+hogares <- calcular_hwise(hogares_ejemplo, preguntas, codigos = codigos)
+```
+
+Si aparece un código que no declaraste, la función se detiene en lugar de convertirlo en vacío sin avisar.
+
+## 3. ¿Alcanza con cuatro preguntas?
+
+```{r}
+comparar_hwise(hogares_ejemplo, preguntas, codigos = codigos)
+```
+
+## 4. Estimar con el diseño de la encuesta
+
+```{r, eval = requireNamespace("survey", quietly = TRUE)}
+hogares <- cbind(hogares, territorio_desde_upm(hogares$upm, mensajes = FALSE))
+por_estado <- estimar_agua(hogares, "hwise12_inseguro", por = "cve_ent", upm = "upm",
+                           estrato = "estrato", ponderador = "ponde_f")
+head(por_estado)
+```
+
+La columna `precision` manda: una estimación baja no se publica sin advertirlo.
+
+## 5. Ver lo que la tubería esconde
+
+```{r, eval = requireNamespace("survey", quietly = TRUE)}
+brecha_agua(hogares, "hwise12_inseguro", "entubada", upm = "upm", estrato = "estrato", ponderador = "ponde_f")
+```
+
+## 6. Mapear
+
+```{r, eval = grafica && requireNamespace("survey", quietly = TRUE)}
+mapa_agua(por_estado, titulo = "Inseguridad hídrica por estado (datos inventados)")
+```
+
+Los estados rayados son los poco precisos. No hay mapa municipal a propósito: la ENSANUT no representa a los municipios.
+
+Con los microdatos de verdad cambia sólo el principio: `guia_descarga_ensanut()` dice dónde bajarlos y `leer_ensanut_agua()` los deja listos para el paso 2.
