@@ -1,3 +1,10 @@
+# hwiseMX 0.4.1
+
+* `estimar_agua()` y `brecha_agua()` dicen cuántos hogares quedan fuera por falta de dato y qué parte de la población son.
+* Cuando todos los hogares de un área contestaron igual, el error queda vacío y la precisión es "baja". Antes salía "alta".
+* `upms` cuenta bien cuando la clave de UPM se repite entre estratos.
+* Un estrato vacío detiene la función con un mensaje claro.
+
 # hwiseMX 0.4.0
 
 * El paquete se llamaba aguamx. Las funciones se llaman igual: en tu código sólo cambia `library(aguamx)` por `library(hwiseMX)`.

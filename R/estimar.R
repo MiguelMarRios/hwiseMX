@@ -45,11 +45,23 @@ agua_design <- function(data, inseguro, tuberia, por, ponderador, upm, estrato) 
   d$.w <- if (is.null(ponderador)) 1 else data[[ponderador]]
   if (!is.numeric(d$.w) || anyNA(d$.w) || any(d$.w < 0))
     cli::cli_abort(c("El ponderador debe ser num\u00e9rico, sin vac\u00edos ni negativos.", "i" = "Rev\u00edsalo con {.fn revisar_ponderador}."))
-  if (anyNA(d$.upm)) cli::cli_abort("{.arg upm} tiene valores vac\u00edos.")
+  if (any(is.infinite(d$.w)) || !any(d$.w > 0)) cli::cli_abort("El ponderador no tiene valores utilizables. Rev\u00edsalo con {.fn revisar_ponderador}.")
+  if (anyNA(d$.upm) || any(!nzchar(trimws(d$.upm)))) cli::cli_abort("{.arg upm} tiene valores vac\u00edos.")
   # Numérico: survey anterior a 4.4-3 calcula mal los estratos de texto con una sola UPM
   est <- if (is.null(estrato)) rep("1", nrow(d)) else as.character(data[[estrato]])
+  if (anyNA(est) || any(!nzchar(trimws(est)))) cli::cli_abort("{.arg estrato} tiene valores vac\u00edos.")
+  d <- d[d$.w > 0, , drop = FALSE]; est <- est[if (is.null(ponderador)) TRUE else data[[ponderador]] > 0]
   d$.est <- match(est, unique(est[!is.na(est)]))
+  # La misma clave de UPM en dos estratos son dos UPM
+  d$.upm <- match(paste(d$.est, d$.upm), unique(paste(d$.est, d$.upm)))
   survey::svydesign(ids = ~.upm, strata = ~.est, weights = ~.w, data = d, nest = TRUE)
+}
+
+avisar_sin_dato <- function(des, columna, que, de = TRUE) {
+  x <- is.na(des$variables[[columna]]) & de; w <- as.numeric(stats::weights(des, "sampling"))
+  if (!any(x)) return(invisible())
+  p <- pct(sum(w[x]) / sum(w[rep_len(de, length(x))])); n <- num(sum(x))
+  avisar(TRUE, "!" = "{n} hogar{if (sum(x) == 1) '' else 'es'} ({p}) sin dato en {que}: no entra{if (sum(x) == 1) '' else 'n'} al c\u00e1lculo.")
 }
 
 prop_ci <- function(p, se) {
@@ -66,7 +78,8 @@ prop_ci <- function(p, se) {
 #'
 #' La precisión sigue el coeficiente de variación: `"alta"` debajo de 15%,
 #' `"moderada"` de 15 a 30%, y `"baja"` de 30% en adelante o cuando el área
-#' tiene menos de dos UPM. La ENSANUT no se diseñó para representar
+#' tiene menos de dos UPM o todos sus hogares contestaron igual: ahí el error
+#' queda vacío, porque no se puede medir. La ENSANUT no se diseñó para representar
 #' municipios: usa estados o áreas más grandes en `por`.
 #'
 #' @param datos Un data frame con un hogar por fila.
@@ -94,21 +107,28 @@ estimar_agua <- function(datos, inseguro, por = "cve_ent", upm, estrato = NULL, 
                          mensajes = TRUE) {
   des <- agua_design(datos, inseguro, tuberia, por, ponderador, upm, estrato)
   old <- options(survey.lonely.psu = "adjust"); on.exit(options(old))
+  if (isTRUE(mensajes)) { avisar_sin_dato(des, ".ins", "la escala"); avisar_sin_dato(des, ".por", por, !is.na(des$variables$.ins)) }
   des <- des[!is.na(des$variables$.ins) & !is.na(des$variables$.por), ]
+  if (!nrow(des$variables)) cli::cli_abort("Ning\u00fan hogar tiene dato de inseguridad y de \u00e1rea.")
   v <- des$variables
   a <- survey::svyby(~.ins, ~.por, des, survey::svymean)
   k <- as.character(a$.por)
   r <- data.frame(area = k, n = as.integer(table(v$.por)[k]),
                   upms = as.integer(tapply(v$.upm, v$.por, function(z) length(unique(z)))[k]),
                   inseguridad = a$.ins, ee = a$se)
-  r$ee[r$upms < 2] <- NA
+  # Una UPM, o todos iguales: el error cero no es precisi\u00f3n, es que no se puede medir
+  r$ee[r$upms < 2 | r$ee <= 1e-9] <- NA
   r <- cbind(r, prop_ci(r$inseguridad, r$ee))
   r$cv <- ifelse(r$inseguridad > 0, r$ee / r$inseguridad, NA)
   r$precision <- ifelse(is.na(r$cv) | r$cv >= .30, "baja", ifelse(r$cv >= .15, "moderada", "alta"))
   if (!is.null(tuberia)) {
     s <- des[v$.ins == 1 & !is.na(v$.tub), ]
-    b <- survey::svyby(~.tub, ~.por, s, survey::svymean)
-    i <- match(k, as.character(b$.por)); r$oculta <- b$.tub[i]; r$oculta_ee <- b$se[i]
+    r$oculta <- r$oculta_ee <- NA_real_
+    if (nrow(s$variables)) {
+      b <- survey::svyby(~.tub, ~.por, s, survey::svymean)
+      i <- match(k, as.character(b$.por)); r$oculta <- b$.tub[i]; r$oculta_ee <- ifelse(b$se[i] <= 1e-9, NA, b$se[i])
+    }
+    if (isTRUE(mensajes)) avisar_sin_dato(des, ".tub", "la tuber\u00eda", v$.ins == 1)
   }
   names(r)[1] <- por
   row.names(r) <- NULL
@@ -144,6 +164,7 @@ estimar_agua <- function(datos, inseguro, por = "cve_ent", upm, estrato = NULL, 
 brecha_agua <- function(datos, inseguro, tuberia, upm, estrato = NULL, ponderador = NULL) {
   des <- agua_design(datos, inseguro, tuberia, NULL, ponderador, upm, estrato)
   old <- options(survey.lonely.psu = "adjust"); on.exit(options(old))
+  avisar_sin_dato(des, ".ins", "la escala"); avisar_sin_dato(des, ".tub", "la tuber\u00eda", !is.na(des$variables$.ins))
   des <- des[!is.na(des$variables$.ins) & !is.na(des$variables$.tub), ]
   if (!any(des$variables$.ins == 1)) cli::cli_abort("No hay hogares con inseguridad h\u00eddrica en {.arg datos}.")
   g <- c("Con tuber\u00eda y segura", "Con tuber\u00eda e insegura", "Sin tuber\u00eda y segura", "Sin tuber\u00eda e insegura")

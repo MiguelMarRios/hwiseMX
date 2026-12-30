@@ -47,7 +47,8 @@ precisa es cada estimación.
 \details{
 La precisión sigue el coeficiente de variación: \code{"alta"} debajo de 15\%,
 \code{"moderada"} de 15 a 30\%, y \code{"baja"} de 30\% en adelante o cuando el área
-tiene menos de dos UPM. La ENSANUT no se diseñó para representar
+tiene menos de dos UPM o todos sus hogares contestaron igual: ahí el error
+queda vacío, porque no se puede medir. La ENSANUT no se diseñó para representar
 municipios: usa estados o áreas más grandes en \code{por}.
 }
 \examples{
