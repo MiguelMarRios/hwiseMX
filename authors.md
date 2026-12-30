@@ -11,13 +11,13 @@ Source:
 [`inst/CITATION`](https://github.com/MiguelMarRios/hwiseMX/blob/main/inst/CITATION)
 
 Martínez Ríos M (2026). *hwiseMX: Medir la inseguridad hídrica de los
-hogares con encuestas*. Paquete de R, versión 0.4.1,
+hogares con encuestas*. Paquete de R, versión 0.4.2,
 <https://github.com/MiguelMarRios/hwiseMX>.
 
     @Manual{,
       title = {hwiseMX: Medir la inseguridad hídrica de los hogares con encuestas},
       author = {Miguel Ángel {Martínez Ríos}},
       year = {2026},
-      note = {Paquete de R, versión 0.4.1},
+      note = {Paquete de R, versión 0.4.2},
       url = {https://github.com/MiguelMarRios/hwiseMX},
     }

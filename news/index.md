@@ -1,5 +1,11 @@
 # Changelog
 
+## hwiseMX 0.4.2
+
+- Cambia la licencia de MIT a AGPL-3. Para productos cerrados hay
+  licencia comercial con el autor, y los nombres y logos no van
+  incluidos: ver COMERCIAL.md.
+
 ## hwiseMX 0.4.1
 
 - [`estimar_agua()`](https://miguelmarrios.github.io/hwiseMX/reference/estimar_agua.md)

@@ -165,13 +165,24 @@ citation("hwiseMX")
 ## Credit
 
 Created by Miguel Ángel Martínez Ríos ([ORCID
-0000-0002-6101-4663](https://orcid.org/0000-0002-6101-4663)). It is free
-to use, adapt and share, also in paid work, under the MIT licence, which
-requires keeping the author’s copyright notice in any copy. If you use
-it in an article, report, map, class or news story, please credit it:
+0000-0002-6101-4663](https://orcid.org/0000-0002-6101-4663)).
+
+- **Free to use, adapt and share**, also in paid work, under the
+  [AGPL-3](https://miguelmarrios.github.io/hwiseMX/LICENSE.md): keep the
+  author’s credit, and if you distribute a tool built on this code, or
+  offer it online, publish its source code under the same licence.
+- **Closed products:** if you do not want to publish your code, write to
+  <p42538@correo.uia.mx> for a commercial licence.
+- **Names and logos** are not covered by the licence: do not use them
+  for your own product or to suggest endorsement.
+- **Data** belong to the institutions that produced them. Credit them
+  too.
+
+If you use it in an article, report, map, class or news story, cite it
+as:
 
 > Martínez Ríos, M. Á. (2026). *hwiseMX: Mide la inseguridad hídrica de
 > los hogares con las escalas HWISE y encuestas mexicanas* (version
-> 0.4.0). <https://github.com/MiguelMarRios/hwiseMX>
+> 0.4.2). <https://github.com/MiguelMarRios/hwiseMX>
 
 Cite the institution that produced the data too.
